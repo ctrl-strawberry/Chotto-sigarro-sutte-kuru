@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Kuro · El sendero de los cedros</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#020b0f;color:#f8eed5;font:13px system-ui;overflow:hidden;user-select:none;touch-action:none}
+canvas{display:block;width:100vw;height:100dvh}
+#msg{position:fixed;inset:47% 0 auto;text-align:center;letter-spacing:.18em}
+nav{position:fixed;bottom:4%;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:21px;transition:opacity .6s;opacity:0;pointer-events:none;filter:drop-shadow(0 1px 5px #000)}
+nav.show{opacity:1}nav.show button{pointer-events:auto}
+button{color:inherit;background:none;padding:6px;border:none;cursor:pointer;font:inherit;text-shadow:0 1px 4px #000}button:hover{color:#ffd295}
+kbd{padding:4px 7px;border:1px solid #c9efeb63;border-radius:4px;background:#08212bb0;font:11px system-ui;letter-spacing:.09em;margin-right:6px}
+@media(max-width:710px){nav{gap:4px}kbd,.pc{display:none}button{background:#08212bb0;border-radius:15px;padding:8px}}
+</style>
+<canvas aria-label="El sendero de los cedros"></canvas>
+<div id="msg">Cargando el bosque…</div>
+<nav><span class="pc"><kbd>WASD</kbd> Mover</span><button id="cam"><kbd>C</kbd> Cámara</button><button id="jump"><kbd>Espacio</kbd> Saltar</button><button id="claw"><kbd>J</kbd> Zarpazo</button><button id="reset"><kbd>R</kbd> Inicio</button><button id="full">⛶</button></nav>
+<script>/*INSERT*/</script></html>

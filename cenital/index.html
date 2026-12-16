@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Kuro · Campo de entrenamiento</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#090e1b;color:#fff4db;font-family:system-ui,sans-serif;user-select:none;touch-action:none}
+main,canvas,.shade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+main{pointer-events:auto;background:linear-gradient(#0e162a,#273a4c 60%,#0b111c)}
+.shade{background:linear-gradient(#030817e8,transparent 24%,transparent 77%,#050914f7),radial-gradient(ellipse at 50% 50%,transparent 55%,#07091766)}
+header,footer{position:absolute;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between}
+header{top:max(4%,env(safe-area-inset-top));text-shadow:1px 2px 6px #000b}
+.badge{display:flex;gap:14px;align-items:center}.claw{width:53px;color:#ff5443;filter:drop-shadow(0 1px 7px #fb503963)}
+h1,h2{font:italic 800 clamp(24px,2.4vw,47px)/1 Georgia,serif;margin:0;letter-spacing:-.04em}
+small{display:block;color:#ffdda0;font:700 10px/1.5 system-ui;letter-spacing:.24em;text-transform:uppercase;margin-top:6px}
+aside{display:flex;align-items:baseline;gap:10px;justify-content:flex-end}
+#dps{font:italic 700 clamp(26px,3vw,48px)/1 Georgia;color:#ffda90;font-variant-numeric:tabular-nums}
+aside span{font:bold 12px system-ui;letter-spacing:.16em}
+button{cursor:pointer;touch-action:none;color:inherit;background:none;border:0;font:inherit;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:color .12s,background .12s}
+button:hover,button.on,button:focus-visible{color:#ffce86}button:focus-visible{outline:2px solid currentColor}
+nav{display:flex;align-items:center;position:absolute;left:50%;transform:translateX(-50%);padding:3px;border:1px solid #fff2;background:#090d19aa;backdrop-filter:blur(12px);border-radius:50px}
+nav button{width:41px;height:36px;border-radius:26px;font-size:13px;font-weight:650}nav button:hover,nav button.on{background:#ffe5cb20}
+nav svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none}
+footer{bottom:max(4%,env(safe-area-inset-bottom));justify-content:center;gap:clamp(14px,3vw,60px)}
+footer button{padding:4px 0;font-weight:550;font-size:clamp(12px,1vw,17px);text-shadow:0 2px 3px #000}
+kbd{font:700 12px system-ui;display:grid;place-items:center;min-width:32px;height:31px;padding:0 8px;border:1px solid #fff6;border-bottom:3px solid #fff5;border-radius:7px;background:#1b2233a8}
+.on kbd,button:active kbd{color:#101827;background:#ffda90;text-shadow:none}
+#action{position:absolute;left:4.5%;top:19%;font:italic 600 clamp(18px,2vw,38px) Georgia;text-shadow:0 2px 8px #000}
+#action:before{content:'';display:inline-block;background:#ff4e3e;width:4px;height:.8em;margin-right:.45em;transform:skew(-16deg)}
+#cover{position:absolute;inset:0;display:grid;place-content:center;background:#0509149c;backdrop-filter:blur(4px);text-align:center;gap:14px;font:italic 32px Georgia}
+#cover[hidden]{display:none}#cover button{font:600 14px system-ui;background:#ffde9e;color:#191727;border-radius:28px;padding:12px 26px}
+[hidden]{display:none!important}
+@media(max-width:850px),(pointer:coarse){
+ .claw{width:32px}.badge{gap:6px}small{font-size:8px;letter-spacing:.12em}nav button{width:34px;height:30px}
+ footer{gap:8px;bottom:2.4%}footer button{flex-direction:column;gap:3px;font-size:10px;width:13vw;max-width:90px}
+ kbd{height:35px;width:100%;padding:0 2px;font-size:11px;background:#111831c9}
+ #action{top:18%}
+}
+@media(max-width:650px){nav{top:60px}aside{width:37vw}footer{flex-wrap:wrap;bottom:4%;gap:8px}footer button{width:28%;max-width:none;flex-direction:row;background:#252e42;padding:6px;border-radius:10px}kbd{width:auto;min-width:20px;border:0;background:none;color:#ffd18a}#action{top:24%}}
+
+@media(max-height:500px){header{top:3%}footer{bottom:1.6%}footer button{flex-direction:row;width:auto;gap:4px}kbd{width:auto;height:26px;padding:0 6px}#action{top:21%}}
+@media(max-width:650px) and (max-height:500px){nav{top:0;transform:translateX(-50%) scale(.8)}aside{width:24vw}footer button{width:auto;background:none;padding:0}footer{flex-wrap:nowrap}small{display:none}.claw{width:23px}}
+
+main{background:#404958}#move{display:flex;align-items:center;gap:8px;font-size:clamp(12px,1vw,17px)}
+.shade{background:radial-gradient(ellipse at 50% 50%,transparent 40%,#070d1d6e),linear-gradient(#0508189e,transparent 23%,transparent 80%,#060814b0)}
+#pad{display:none;position:absolute;bottom:5vh;left:5vw;width:min(26vw,28vh);aspect-ratio:1;border-radius:100%;border:1px solid #fff5;background:#0d162d72;touch-action:none}
+#pad i{position:absolute;inset:30%;border-radius:100%;background:#ffe9c6a8;border:1px solid #fff9}
+#action{font-size:clamp(16px,1.5vw,25px)}
+@media(pointer:coarse){#pad{display:block}#move{display:none}footer{left:36%;gap:6px;justify-content:flex-end;bottom:5vh}footer button{min-width:55px;flex-direction:column;background:#14192999;padding:6px;border-radius:12px}kbd{background:none;border:0;height:20px}}
+@media(max-width:650px){footer{flex-wrap:wrap}footer button{min-width:72px;width:42%}nav{top:48px}#move{font-size:11px}}
+@media(max-height:500px){nav{top:0;transform:translateX(-50%) scale(.8)}small{display:none}aside{width:24vw}}
+#stage{cursor:crosshair;background:#261f22}#pad{display:none!important}.shade{background:radial-gradient(ellipse at center,transparent 50%,#190f1a61),linear-gradient(#130b15a8,transparent 21%,transparent 80%,#150e19a8)}
+@media(pointer:coarse){footer{left:4%;justify-content:center}}
+header,footer,#action{pointer-events:none}
+header button,footer button{pointer-events:auto}
+@media(max-width:650px){footer button{width:43%}#move{width:100%;justify-content:center}}
+</style></head>
+<body>
+<audio id="claw" preload="none" src="03_Claw_03.wav"></audio>
+<main id="stage">
+<canvas id="bg"></canvas><canvas id="actor"></canvas><canvas id="fx"></canvas><div class="shade"></div>
+<header><div class="badge"><svg class="claw" viewBox="0 0 62 60" fill="currentColor"><path d="M1 56Q9 23 38 3L29 16 31 16Q12 33 1 56M14 59Q24 22 54 1L41 18 44 17Q28 33 14 59M31 55Q36 28 61 10L50 24 54 22Q40 37 31 55"/></svg>
+<div><h1>Kuro</h1><small>Claro de otoño</small></div></div>
+<nav>
+<button id="walk" title="Paso de perfil (L)" aria-pressed="false" style="width:55px">Paso</button>
+<button id="angle" aria-label="Inclinar cámara" title="Inclinar cámara (C)"><svg viewBox="0 0 24 24"><path d="m2 10 10-6 10 6-10 6zM2 14l10 6 10-6"/></svg></button>
+<button id="demo" aria-label="Demostración" title="Demostración (V)" style="width:60px">Demo</button>
+<button id="pause" aria-label="Pausa" title="Pausa (P)"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></svg></button>
+<button id="slow" title="Cámara lenta (T)" aria-label="Cámara lenta">1×</button>
+<button id="sound" title="Sonido (M)" aria-label="Sonido"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+<button id="reset" title="Reiniciar (R)" aria-label="Reiniciar"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg></button>
+</nav>
+<aside title="Daño causado durante el último segundo"><strong id="dps">0</strong><span>DPS</span></aside></header>
+<div id="action"><span id="label">Guardia</span></div>
+<footer>
+<div id="move"><kbd>Clic</kbd> Correr</div>
+<button data-key="run"><kbd>Shift</kbd>Andar</button>
+<button data-key="jump"><kbd>Espacio</kbd>Saltar</button>
+<button data-key="leap"><kbd>K</kbd>Abalanzarse</button>
+<button data-key="attack"><kbd>J</kbd>Atacar</button>
+</footer></main>
+<div id="cover"><div id="message">Preparando el combate…</div><button id="resume" hidden>Continuar</button></div>
+<img hidden id="field" src="../src/claro.png"><img hidden id="fx0" src="../src/purple00.png">
+<img hidden id="fx1" src="../src/purple01.png">
+<img hidden id="fx2" src="../src/purple02.png">
+<img hidden id="fx3" src="../src/purple03.png">
+<img hidden id="fx4" src="../src/purple04.png">
+<img hidden id="fx5" src="../src/purple05.png">
+<img hidden id="fx6" src="../src/purple06.png">
+<img hidden id="fx7" src="../src/purple07.png">
+<img hidden id="fx8" src="../src/purple08.png">
+<img hidden id="fx9" src="../src/purple09.png">
+<img hidden id="fx10" src="../src/purple10.png">
+<img hidden id="fx11" src="../src/purple11.png">
+<img hidden id="fx12" src="../src/purple12.png">
+<img hidden id="fx13" src="../src/purple13.png">
+<img hidden id="fx14" src="../src/purple14.png">
+<img hidden id="fx15" src="../src/purple15.png">
+<img hidden id="fx16" src="../src/purple16.png">
+<img hidden id="fx17" src="../src/purple17.png">
+<img hidden id="fx18" src="../src/purple18.png">
+<img hidden id="fx19" src="../src/purple19.png">
+<img hidden id="fx20" src="../src/purple20.png">
+<img hidden id="fx21" src="../src/purple21.png">
+<img hidden id="fx22" src="../src/purple22.png">
+<img hidden id="fx23" src="../src/purple23.png">
+<script src="base.js"></script><script src="model.js"></script><script src="rig.js"></script><script src="render.js"></script><script src="game.js"></script><script src="arena.js"></script>
+</body></html>
